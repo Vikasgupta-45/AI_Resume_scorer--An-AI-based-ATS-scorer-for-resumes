@@ -9,6 +9,7 @@ import spacy
 from sentence_transformers import SentenceTransformer
 
 from backend.utils.matching import fuzzy_match_keywords, normalize_skill
+# pyrefly: ignore [missing-import]
 from rapidfuzz import fuzz
 
 

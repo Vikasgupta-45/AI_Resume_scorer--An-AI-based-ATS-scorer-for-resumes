@@ -17,6 +17,7 @@ APP_VERSION='1.0.0'
 APP_DESCRIPTION='analyse resumes against job description using nlp + ml'
 
 ALLOWED_ORIGINS = [
+    'https://ai-resume-scorer-an-ai-based-ats-sc-one.vercel.app/',
     'https://appapppy-ktwxupi73vqhjzweksze9d.streamlit.app/',
     'http://localhost:8501',
     'http://127.0.0.1:8501',
