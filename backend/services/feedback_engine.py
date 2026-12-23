@@ -58,7 +58,7 @@ def analyze_issues(
                 "Add a 'PROJECTS' section heading after your Experience section",
                 "Include 2–3 projects (personal, academic, or open-source)",
                 "For each project: write the title, tech stack used, what you built, and a measurable result",
-                "Example: 'E-Commerce Platform — React, Node.js, MongoDB. Handled 500+ transactions/month'",
+                "Example: 'Project Name — [technologies]. Built [what you made] and achieved [verified result].'",
                 "Link to GitHub or a live demo if available (e.g., github.com/yourname/project)",
             ],
 
@@ -66,10 +66,9 @@ def analyze_issues(
                 "Add:\n"
                 "PROJECTS\n"
                 "• E-Commerce Platform — Built a full-stack shopping site using "
-                "React, Node.js, and MongoDB. Implemented payment processing with "
-                "Stripe, handling 500+ transactions/month.\n"
-                "• ML Sentiment Analyzer — Trained a BERT model on 10K reviews "
-                "achieving 92% accuracy. Deployed as a REST API with FastAPI."
+                "[technologies]. Implemented [feature] and achieved [verified result or metric].\n"
+                "• ML Sentiment Analyzer — Trained a model on [dataset] achieving "
+                "[verified result]. Deployed as a REST API with [framework]."
             ),
         ))
 
@@ -106,9 +105,9 @@ def analyze_issues(
             example_improvement=(
                 "Add:\n"
                 "EXPERIENCE\n"
-                "Software Engineering Intern — XYZ Corp (Jun 2025 – Aug 2025)\n"
-                "• Developed REST APIs with FastAPI serving 10K requests/day\n"
-                "• Reduced page load time by 40% through caching optimization"
+                "[Job Title] — [Company] ([Dates])\n"
+                "• Developed REST APIs with [framework], serving [verified usage metric]\n"
+                "• Reduced page load time by [verified amount] through [specific change]"
             ),
         ))
 
@@ -142,8 +141,8 @@ def analyze_issues(
             example_improvement=(
                 "Add:\n"
                 "EDUCATION\n"
-                "B.Tech in Computer Science — IIT Delhi (2021–2025)\n"
-                "CGPA: 8.5 | Relevant Coursework: Data Structures, ML, DBMS"
+                "[Degree] in [Field] — [Institution] ([Graduation Year])\n"
+                "CGPA: [your CGPA, if you choose to include it] | Relevant Coursework: [courses]"
             ),
         ))
 
@@ -214,8 +213,8 @@ def analyze_issues(
             example_improvement=(
                 f"Your skill '{unvalidated[0]}' has no supporting evidence.\n\n"
                 f"Fix: Add to a project or experience bullet:\n"
-                f"'Built a data pipeline using {unvalidated[0]} that processed "
-                "10K records daily, reducing manual effort by 60%.'"
+                f"'Used {unvalidated[0]} to [describe your work] and achieved "
+                "[add a verified result or metric].'"
             ),
         ))
 
@@ -256,8 +255,8 @@ def analyze_issues(
                 "• Responsible for building the backend\n"
                 "• Worked on the payment feature\n\n"
                 "After:\n"
-                "• Developed a REST API with FastAPI handling 5K daily requests\n"
-                "• Implemented Stripe payment integration reducing checkout time by 30%"
+                "• Developed a REST API with FastAPI [add a verified result or metric]\n"
+                "• Implemented the payment feature [add a verified result or metric]"
             ),
         ))
 
@@ -284,8 +283,8 @@ def analyze_issues(
             action_items=[
                 "Go through each bullet point and ask: 'How much?', 'How many?', 'By what %?'",
                 "Add metrics: users served, requests/day, % improvement, team size, time saved",
-                "Examples: '500+ daily users', 'reduced load time by 40%', 'handled 10K API calls/day'",
-                "If exact numbers aren't known, use reasonable estimates (e.g., '~200 users')",
+                "Examples: '[number of users]', 'reduced load time by [verified %]', 'handled [API calls/day]'",
+                "Use only documented or verifiable numbers; do not guess or invent estimates",
                 "Aim for numbers in at least 50% of your experience bullets",
             ],
             example_improvement=(
@@ -293,8 +292,8 @@ def analyze_issues(
                 "• Improved application performance\n"
                 "• Managed a team of developers\n\n"
                 "After:\n"
-                "• Improved API response time by 45% through Redis caching\n"
-                "• Led a team of 5 developers delivering 3 features per sprint"
+                "• Improved API response time through Redis caching [add a verified metric]\n"
+                "• Led a team of developers delivering [add a verified result or metric]"
             ),
         ))
 
@@ -401,9 +400,9 @@ def analyze_issues(
             example_improvement=(
                 "Add:\n"
                 "PROFESSIONAL SUMMARY\n"
-                "Full-stack developer with 2+ years of experience building scalable "
-                "web applications using React, Node.js, and AWS. Passionate about "
-                "clean architecture and performance optimization."
+                "[Role] with [years of experience] building [type of product] using "
+                "[relevant technologies]. Highlight a verified area of impact and "
+                "the role or domain you are targeting."
             ),
         ))
 

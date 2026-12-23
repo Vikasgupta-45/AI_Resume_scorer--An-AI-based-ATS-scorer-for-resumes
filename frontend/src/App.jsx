@@ -40,7 +40,7 @@ export default function App() {
   // Monitor backend health
   useEffect(() => {
     const checkBackend = async () => {
-      const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000';
+      const backendUrl = import.meta.env.VITE_BACKEND_URL || 'https://ats-vikas.duckdns.org';
       try {
         const res = await fetch(`${backendUrl}/api/v1/health`);
         if (res.ok) {

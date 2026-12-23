@@ -18,6 +18,8 @@ class JDComparison(BaseModel):
 class SkillValidationDetails(BaseModel):
     validated: List[Dict[str, Any]] = []       # [{'skill': str, 'projects': [str]}]
     unvalidated: List[str] = []                # ['Flask', 'A/B Testing', ...]
+    unvalidated_by_category: Dict[str, List[str]] = {}
+    quick_action_skills: List[str] = []
     total: int = 0
     validated_count: int = 0
     validation_pct: float = 0.0
@@ -31,6 +33,8 @@ class IssueDetail(BaseModel):
     how_to_fix: str
     action_items: List[str] = []
     example_improvement: str
+    before_bullet: Optional[str] = None
+    after_bullet: Optional[str] = None
 
 class AnalysisResponse(BaseModel):
     ATS_score: float
@@ -51,3 +55,7 @@ class AnalysisResponse(BaseModel):
     jd_comparison: Optional[JDComparison] = None
     warnings: List[str] = []
     interpretation: str = ""
+    strength_details: List[Dict[str, str]] = []
+    section_health: Dict[str, bool] = {}
+    metrics: Dict[str, Any] = {}
+    parsed_text_preview: str = ""

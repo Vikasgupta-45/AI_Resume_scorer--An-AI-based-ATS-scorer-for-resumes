@@ -28,7 +28,6 @@ async def analyze_resume(
     user_id: str = Depends(get_current_user),
 ):
     logger.info(f"routes: analyze_resume started for user {user_id}")
-    warnings: List[str] = []
 
 
     nlp      = request.app.state.nlp
@@ -63,7 +62,7 @@ async def analyze_resume(
             resume_text=resume_text,
             nlp=nlp,
             embedder=embedder,
-            job_description=job_description
+            job_description=job_description,
         )
     except Exception as exc:
         logger.error(f'Full analysis pipeline failed: {exc}')
@@ -90,6 +89,8 @@ async def analyze_resume(
     skill_val_details = SkillValidationDetails(
         validated       = svd_raw.get('validated', []),
         unvalidated     = svd_raw.get('unvalidated', []),
+        unvalidated_by_category = svd_raw.get('unvalidated_by_category', {}),
+        quick_action_skills = svd_raw.get('quick_action_skills', []),
         total           = svd_raw.get('total', 0),
         validated_count = svd_raw.get('validated_count', 0),
         validation_pct  = svd_raw.get('validation_pct', 0.0),
@@ -97,6 +98,7 @@ async def analyze_resume(
 
     response = AnalysisResponse(
         ATS_score=result['ats_score'],
+        ats_score=result['ats_score'],
         component_scores=ComponentScores(**result['component_scores']),
         issues_summary=result['issues_summary'],
         detailed_feedback=detailed_fb,
@@ -104,13 +106,17 @@ async def analyze_resume(
         skill_validation_details=skill_val_details,
 
         # Retro-compatibility fields
-        ats_score=result['ats_score'],
         keyword_match=jd_comparison_result.match_percentage if jd_comparison_result else 0.0,
         missing_keywords=result.get('missing_keywords', []),
         matched_keywords=result.get('matched_keywords', []),
         skills=list(result.get('skills', [])[:20]),
         jd_comparison=jd_comparison_result,
-        interpretation=result.get('interpretation', '')
+        strengths=result.get('strengths', []),
+        strength_details=result.get('strength_details', []),
+        section_health=result.get('section_health', {}),
+        metrics=result.get('metrics', {}),
+        parsed_text_preview=resume_text[:12000],
+        interpretation=result.get('interpretation', ''),
     )
 
 
@@ -121,6 +127,44 @@ async def analyze_resume(
         logger.warning(f'History save failed (non-blocking): {exc}')
 
     return response
+
+
+@router.post('/rewrite-bullet')
+async def rewrite_bullet(
+    resume: UploadFile = File(..., description='Resume file — PDF or DOCX, max 5 MB'),
+    issue_title: str = Form(..., max_length=200),
+    issue_location: str = Form('', max_length=1000),
+    issue_guidance: str = Form('', max_length=2000),
+    user_id: str = Depends(get_current_user),
+):
+    from backend.services.local_rewriter import LocalModelError, rewrite_resume_bullet
+    from backend.services.resume_parser import (
+        FileParsingError,
+        FileValidationError,
+        parse_resume_file,
+    )
+
+    try:
+        file_bytes = await resume.read()
+        resume_text, _metadata = parse_resume_file(
+            file_bytes,
+            resume.filename or 'resume',
+        )
+    except (FileParsingError, FileValidationError) as exc:
+        raise HTTPException(status_code=422, detail=f'Could not read the resume: {exc}') from exc
+
+    try:
+        rewritten_bullet = await rewrite_resume_bullet(
+            resume_text=resume_text,
+            issue_title=issue_title,
+            issue_location=issue_location,
+            issue_guidance=issue_guidance,
+        )
+    except LocalModelError as exc:
+        logger.warning(f'Local resume rewrite failed: {exc}')
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+
+    return {'rewritten_bullet': rewritten_bullet}
 
 @router.get('/health')
 async def health_check(request: Request):

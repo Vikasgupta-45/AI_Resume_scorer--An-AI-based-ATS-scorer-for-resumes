@@ -69,5 +69,8 @@ SUPABASE_KEY       = os.getenv('SUPABASE_KEY', '')          # service_role — D
 SUPABASE_ANON_KEY  = os.getenv('SUPABASE_ANON_KEY', '')     # public anon — frontend auth calls
 SUPABASE_JWT_SECRET= os.getenv('SUPABASE_JWT_SECRET', '')   # used by backend to verify access tokens
 GROQ_API_KEY       = os.getenv('GROQ_API_KEY', '')
+GROQ_MODEL         = os.getenv('GROQ_MODEL', 'openai/gpt-oss-120b')
+OLLAMA_BASE_URL    = os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434')
+OLLAMA_MODEL       = os.getenv('OLLAMA_MODEL', 'llama3')
 
 

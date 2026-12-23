@@ -248,7 +248,16 @@
 
     <!-- ── Strengths ── -->
     <h2>Strengths</h2>
-    {% if strengths %}
+    {% if strength_details %}
+        {% for s in strength_details %}
+        <div class="strength-item">
+            <div>
+                <strong>{{ s.title }}</strong>
+                {% if s.description %}<div>{{ s.description }}</div>{% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    {% elif strengths %}
         {% for s in strengths %}
         <div class="strength-item">{{ s }}</div>
         {% endfor %}

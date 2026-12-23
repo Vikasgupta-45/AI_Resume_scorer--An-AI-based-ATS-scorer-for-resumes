@@ -4,11 +4,9 @@ import logging
 from typing import Dict
 
 from groq import Groq
+from backend.core.config import GROQ_MODEL
 
 logger=logging.getLogger('ats_resume_scorer')
-
-
-GROQ_MODEL='llama-3.3-70b-versatile'
 
 _client=None
 

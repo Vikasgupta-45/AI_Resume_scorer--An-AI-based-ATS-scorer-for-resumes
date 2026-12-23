@@ -192,6 +192,13 @@
     {% for item in validated_skills %}
     <div class="validated-skill">
         <div class="validated-skill-name">{{ item.skill }}</div>
+        {% if item.evidence %}
+        {% for evidence in item.evidence %}
+        <div class="validated-skill-evidence">
+            Found in {{ evidence.source }}: <em>{{ evidence.snippet }}</em>
+        </div>
+        {% endfor %}
+        {% endif %}
         {% if item.projects %}
         <div class="validated-skill-evidence">
             Demonstrated in:
@@ -212,16 +219,45 @@
         in your projects or experience. Recruiters and ATS systems cross-reference
         claimed skills against actual work.
     </p>
-    <div class="unvalidated-grid">
-        {% for skill in unvalidated_skills %}
-        <span class="unvalidated-pill">{{ skill }}</span>
-        {% endfor %}
+    {% for category, skills in unvalidated_by_category.items() %}
+    <div style="margin-bottom:12px;">
+        <strong style="display:block; font-size:13px; margin-bottom:6px;">{{ category }}</strong>
+        <div class="unvalidated-grid">
+            {% for skill in skills %}
+            <span class="unvalidated-pill">{{ skill }}</span>
+            {% endfor %}
+        </div>
     </div>
+    {% endfor %}
+    {% if quick_action_skills %}
     <div class="unvalidated-tip">
-        <strong>How to fix:</strong> For each skill above, add at least one bullet point in
-        your Projects or Experience section that mentions the technology by name and describes
-        how you used it. Example: <em>"Built a REST API using Flask handling 2K daily requests."</em>
+        <strong>Quick action:</strong> Add evidence for {{ quick_action_skills | join(', ') }} first, only where you have genuine experience.
     </div>
+    {% endif %}
+    {% endif %}
+
+    <!-- ── Detailed Fixes ── -->
+    {% if all_feedback %}
+    <h2>Actionable Fixes</h2>
+    {% for issue in all_feedback %}
+    <div class="info-block">
+        <div class="info-row">
+            <span class="info-key">{{ issue.severity_level }} — {{ issue.issue_title }}</span>
+            <span class="info-value">ATS impact: {{ issue.ats_impact }}</span>
+        </div>
+        <div style="padding:12px 14px; font-size:13px;">
+            <p><strong>What's wrong:</strong> {{ issue.explanation }}</p>
+            <p><strong>How to fix:</strong> {{ issue.how_to_fix }}</p>
+            {% if issue.before_bullet and issue.after_bullet %}
+            <p><strong>Before:</strong> <code>{{ issue.before_bullet }}</code></p>
+            <p><strong>After template:</strong> <code>{{ issue.after_bullet }}</code></p>
+            {% elif issue.example_improvement %}
+            <p><strong>Example fix:</strong></p>
+            <pre style="white-space:pre-wrap; font-family:monospace; font-size:11px;">{{ issue.example_improvement }}</pre>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
     {% endif %}
 
     <!-- ── Grammar & Spelling ── -->

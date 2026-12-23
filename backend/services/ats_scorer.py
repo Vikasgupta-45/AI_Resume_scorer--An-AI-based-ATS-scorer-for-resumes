@@ -99,6 +99,12 @@ def _skill_matches(skill: str, text: str, embedder: SentenceTransformer, thresho
     sim = _calculate_semantic_similarity(skill, text, embedder)
     return sim >= threshold, sim
 
+def _evidence_excerpt(skill: str, text: str) -> str:
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    matching = next((line for line in lines if skill.lower() in line.lower()), None)
+    excerpt = matching or (lines[0] if lines else text.strip())
+    return excerpt[:240]
+
 #Skill validation
 def validate_skills_with_projects(
     skills: List[str],
@@ -129,6 +135,7 @@ def validate_skills_with_projects(
 
     for skill in skills:
         matching_projects = []
+        evidence = []
         max_similarity    = 0.0
 
         for project in projects:
@@ -137,16 +144,48 @@ def validate_skills_with_projects(
             max_similarity = max(max_similarity, sim)
 
             if matched:
-                matching_projects.append(project.get('title', 'Untitled Project'))
+                project_title = project.get('title', 'Untitled Project')
+                matching_projects.append(project_title)
+                evidence.append({
+                    'source': project_title,
+                    'snippet': _evidence_excerpt(skill, project.get('description') or project_text),
+                })
 
         if experience_text:
             matched, sim = _skill_matches(skill, experience_text, embedder, threshold)
             max_similarity = max(max_similarity, sim)
             if matched and 'Experience Section' not in matching_projects:
                 matching_projects.append('Experience Section')
+                matching_experience = next(
+                    (
+                        entry for entry in experience_entries
+                        if isinstance(entry, dict)
+                        and skill.lower() in str(entry.get('description', '')).lower()
+                    ),
+                    None,
+                )
+                experience_description = (
+                    str(matching_experience.get('description', ''))
+                    if matching_experience else experience_text
+                )
+                role = (
+                    matching_experience.get('job_title')
+                    or matching_experience.get('company')
+                    or 'Experience Section'
+                    if matching_experience else 'Experience Section'
+                )
+                evidence.append({
+                    'source': role,
+                    'snippet': _evidence_excerpt(skill, experience_description),
+                })
 
         if matching_projects:
-            validated_skills.append({'skill': skill, 'projects': matching_projects, 'similarity': max_similarity})
+            validated_skills.append({
+                'skill': skill,
+                'projects': matching_projects,
+                'similarity': max_similarity,
+                'evidence': evidence,
+            })
             skill_project_mapping[skill] = matching_projects
         else:
             unvalidated_skills.append(skill)

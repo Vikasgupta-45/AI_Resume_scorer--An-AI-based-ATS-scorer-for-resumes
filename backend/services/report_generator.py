@@ -69,6 +69,10 @@ def generate_html_reports(analysis_data: Dict) -> Dict[str, str]:
                        if fb.get('severity_level', '').lower() in ('low', 'info')]
 
     strengths = analysis_data.get('strengths', [])
+    strength_details = analysis_data.get('strength_details') or [
+        {'title': str(item), 'description': ''}
+        for item in strengths
+    ]
 
 
     svd_raw = analysis_data.get('skill_validation_details') or {}
@@ -78,6 +82,10 @@ def generate_html_reports(analysis_data: Dict) -> Dict[str, str]:
 
     validated_skills   = svd_raw.get('validated', [])    # [{'skill', 'projects'}]
     unvalidated_skills = svd_raw.get('unvalidated', [])  # ['Flask', ...]
+    unvalidated_by_category = svd_raw.get('unvalidated_by_category') or (
+        {'Other': unvalidated_skills} if unvalidated_skills else {}
+    )
+    quick_action_skills = svd_raw.get('quick_action_skills', [])
     total_skills       = svd_raw.get('total', len(validated_skills) + len(unvalidated_skills))
     validated_count    = svd_raw.get('validated_count', len(validated_skills))
     validation_pct     = svd_raw.get('validation_pct', 0.0)
@@ -105,6 +113,7 @@ def generate_html_reports(analysis_data: Dict) -> Dict[str, str]:
         'component_scores':   component_scores,
         'component_pct':      component_pct,
         'strengths':          strengths,
+        'strength_details':   strength_details,
         'high_priority':      high_priority,
         'medium_priority':    medium_priority,
         'low_priority':       low_priority,
@@ -112,6 +121,8 @@ def generate_html_reports(analysis_data: Dict) -> Dict[str, str]:
         # Skill validation
         'validated_skills':   validated_skills,
         'unvalidated_skills': unvalidated_skills,
+        'unvalidated_by_category': unvalidated_by_category,
+        'quick_action_skills': quick_action_skills,
         'total_skills':       total_skills,
         'validated_count':    validated_count,
         'validation_pct':     validation_pct,
